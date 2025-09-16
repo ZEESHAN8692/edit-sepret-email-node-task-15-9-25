@@ -1,0 +1,40 @@
+    <%-include("./common/header.ejs")%>
+    <h1 class="text-center">Images Management </h1>
+    <div class="d-flex justify-content-center mb-3">
+        <a class="btn btn-primary btn-lg" href="/upload">Add Images</a>
+    </div>
+
+   <div class="container">
+     <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sr</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Images</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% images.forEach(function(image, index){ %>
+            <tr>
+                <td><%= index + 1 %></td>
+                <td><%= image.name %></td>
+                <td><%= image.email %></td>
+                <td>
+                    <%image.images.forEach(function(image){%>
+                    <img src="/uploads/<%= image %>" alt="" width="80" height="80" class="rounded">
+                    <%})%>
+                </td>
+                <td>
+                    <a class="btn btn-primary" href="/update/<%= image._id %>">Edit</a>
+                    <a class="btn btn-danger" href="/delete/<%= image._id %>">Delete</a>
+                </td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+   </div>
+
+    <%-include("./common/footer.ejs")%>
+

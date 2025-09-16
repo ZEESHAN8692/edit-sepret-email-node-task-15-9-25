@@ -1,0 +1,76 @@
+<%- include('./common/header.ejs') %>
+
+<h1 class="text-center">Edit Images</h1>
+
+<div class="container">
+<form action="/update/<%= image._id %>" method="POST" enctype="multipart/form-data" class="row g-3">
+    <!-- Name Field -->
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" id="name" placeholder="Enter name" value="<%= image.name %>">
+        </div>
+    </div>
+
+    <!-- Email Field -->
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" id="email" placeholder="Enter email" value="<%= image.email %>">
+        </div>
+    </div>
+
+    <!-- Images Section -->
+    <div class="col-md-12">
+        <div class="mb-3">
+            <label for="images" class="form-label">Images</label>
+            <div class="d-flex flex-wrap align-items-start" id="image-container">
+                <% image.images.forEach(function(img) { %>
+                    <div class="position-relative me-2 mb-2 image-box" data-img="<%= img %>">
+                        <!-- Image Preview -->
+                        <img src="/uploads/<%= img %>" alt="Image" width="80" height="80" class="rounded border">
+
+                        <!-- Delete Image Icon -->
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2">
+                            <i class="bi bi-trash-fill" style="cursor: pointer;" onclick="deleteImage(event, '<%= img %>')"></i>
+                        </span>
+
+                        <!-- Hidden input to retain this image -->
+                        <input type="hidden" name="existingImages" value="<%= img %>">
+                    </div>
+                <% }) %>
+            </div>
+
+            <!-- Upload New Images -->
+            <input type="file" name="images" multiple class="form-control mt-2" id="images" placeholder="Select images">
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="col-12">
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">Update</button>
+        </div>
+    </div>
+</form>
+</div>
+
+<script>
+    function deleteImage(event, imgName) {
+        event.preventDefault();
+
+        const container = event.target.closest('.image-box');
+
+        // Remove image preview & existing image input
+        container.remove();
+
+        // Create a hidden input to indicate deletion
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'deleteImages';
+        input.value = imgName;
+
+        // Append it to the form
+        document.querySelector('form').appendChild(input);
+    }
+</script>
